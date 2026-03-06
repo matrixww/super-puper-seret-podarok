@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Алеси <3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <div class="container">
+        <div class="screen active" id="screen-welcome">
+            <h1 class="title">Привет!</h1>
+            <p class="subtitle">Я хочу предложить тебе игру...</p>
+            <button class="btn-primary" onclick="nextScreen('flowers')">
+                <span class="btn-text">Открыть подарок</span>
+                <span class="btn-icon">🎁</span>
+            </button>
+        </div>
+
+        <div class="screen" id="screen-flowers">
+            <h2 class="step-title">Шаг 1: Выбери цветы </h2>
+            <p class="step-desc">Какие цветы украсят твой день?</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectOption('flowers', 'Розы', this)">
+                    <img src="images/flowers/roses.jpg" alt="Розы" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🌹</span>
+                    <span class="option-name">Розы</span>
+                </div>
+                <div class="option-card" onclick="selectOption('flowers', 'Тюльпаны', this)">
+                    <img src="images/flowers/tulips.jpg" alt="Тюльпаны" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🌷</span>
+                    <span class="option-name">Тюльпаны</span>
+                </div>
+                <div class="option-card" onclick="selectOption('flowers', 'Пионы', this)">
+                    <img src="images/flowers/peonies.jpg" alt="Пионы" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🌺</span>
+                    <span class="option-name">Пионы</span>
+                </div>
+                <div class="option-card" onclick="selectOption('flowers', 'Ромашки', this)">
+                    <img src="images/flowers/romashki.jpg" alt="Ромашки" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🌼</span>
+                    <span class="option-name">Ромашкииии</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-next" onclick="nextScreen('kitten')" disabled id="btn-flowers">
+                <span class="btn-text">Далее</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <div class="screen" id="screen-kitten">
+            <h2 class="step-title">Шаг 2: Выбери котёнка 🐱</h2>
+            <p class="step-desc">Кто будет мурчать рядом с тобой?</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectOption('kitten', 'Рыжего котёнка', this)">
+                    <img src="images/kitten/ginger.jpg" alt="Рыжий котёнок" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🐈</span>
+                    <span class="option-name">Рыжий</span>
+                </div>
+                <div class="option-card" onclick="selectOption('kitten', 'Тому', this)">
+                    <img src="images/kitten/toma.jpg" alt="Чёрный котёнок" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🐈‍⬛</span>
+                    <span class="option-name">Тома</span>
+                </div>
+                <div class="option-card" onclick="selectOption('kitten', 'Белого котёнка', this)">
+                    <img src="images/kitten/white.jpg" alt="Белый котёнок" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🐱</span>
+                    <span class="option-name">Белый</span>
+                </div>
+                <div class="option-card" onclick="selectOption('kitten', 'Серого котёнка', this)">
+                    <img src="images/kitten/gray.jpg" alt="Серый котёнок" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">😺</span>
+                    <span class="option-name">Серый</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-next" onclick="nextScreen('house')" disabled id="btn-kitten">
+                <span class="btn-text">Далее</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <div class="screen" id="screen-house">
+            <h2 class="step-title">Шаг 3: Выбери домик 🏡</h2>
+            <p class="step-desc">Где вы будете жить счастливо?</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectOption('house', 'Уютный коттедж', this)">
+                    <img src="images/house/cottage.jpg" alt="Коттедж" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🏠</span>
+                    <span class="option-name">Коттедж</span>
+                </div>
+                <div class="option-card" onclick="selectOption('house', 'Дом у моря', this)">
+                    <img src="images/house/beach.jpg" alt="Дом у моря" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🏖️</span>
+                    <span class="option-name">У моря</span>
+                </div>
+                <div class="option-card" onclick="selectOption('house', 'Замок', this)">
+                    <img src="images/house/castle.jpg" alt="Замок" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🏰</span>
+                    <span class="option-name">Замок</span>
+                </div>
+                <div class="option-card" onclick="selectOption('house', 'Дом в лесу', this)">
+                    <img src="images/house/forest.jpg" alt="Дом в лесу" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🌲</span>
+                    <span class="option-name">В лесу</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-next" onclick="nextScreen('treats')" disabled id="btn-house">
+                <span class="btn-text">Далее</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <div class="screen" id="screen-treats">
+            <h2 class="step-title">Шаг 4: Выбери сладости 🍰</h2>
+            <p class="step-desc">Чем побалуешь себя сегодня?</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectOption('treats', 'Торт', this)">
+                    <img src="images/treats/cake.jpg" alt="Торт" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🎂</span>
+                    <span class="option-name">Торт</span>
+                </div>
+                <div class="option-card" onclick="selectOption('treats', 'Мороженое', this)">
+                    <img src="images/treats/icecream.jpg" alt="Мороженое" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🍦</span>
+                    <span class="option-name">Мороженое</span>
+                </div>
+                <div class="option-card" onclick="selectOption('treats', 'Шоколадный сыр', this)">
+                    <img src="images/treats/sir.jpg" alt="Шоколадный сыр" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🍫</span>
+                    <span class="option-name">Шоколадный сыр</span>
+                </div>
+                <div class="option-card" onclick="selectOption('treats', 'Пирожные', this)">
+                    <img src="images/treats/cupcakes.jpg" alt="Пирожные" class="option-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="option-emoji" style="display:none">🧁</span>
+                    <span class="option-name">Пирожные</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-next" onclick="nextScreen('final')" disabled id="btn-treats">
+                <span class="btn-text">К сюрпризу</span>
+                <span class="btn-icon">🎉</span>
+            </button>
+        </div>
+
+        <div class="screen" id="screen-final">
+            <div class="final-content">
+                <h2 class="final-title">С 8 Марта! 💖</h2>
+                <p class="final-intro">Ты самая красивая и самая лучшая! Ах вот бы все это тебе подарить, Но второго Томы не бывыает</p>
+                <div class="collage-container" id="collage"></div>
+                <div class="personal-message">
+                    <p>Ты заслуживаешь всего самого лучшего!</p>
+                    <p>Пусть твой день будет таким же прекрасным, как ты сама!</p>
+                    <p class="love-text">Я тебя люблю! ❤️</p>
+                </div>
+                <button class="cat-btn" onclick="showCatGif()" title="Сюрприз!">
+                    🐱
+                </button>
+                <div class="clickbait-arrow-container" id="arrowContainer">
+                    <div class="clickbait-arrow-big">➤</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cat-overlay" id="catOverlay" onclick="hideCatGif()">
+        <div class="cat-content">
+            <img src="images/kitten/cat.gif" alt="Кот" class="cat-gif" onerror="this.src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6eW55eW55eW55eW55eW55eW55eW55eW55eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/JIX9t2j0ZTN9S/giphy.gif'">
+            <button class="cat-close" onclick="hideCatGif()">✕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
